@@ -14,6 +14,6 @@ echo $@
 
 emoji=$(echo $@ |  cut -d '|' -f 2 | tr -s '\r')
 
-printf "$emoji" | xclip -selection clipboard
+printf "$emoji" | if [ -z "$WAYLAND_DISPLAY" ]; then xclip -selection c -i; else wl-copy; fi
 
 xdotool windowactivate $window
